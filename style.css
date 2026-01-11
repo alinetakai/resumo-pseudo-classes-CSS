@@ -1,0 +1,173 @@
+:root {
+  --cor: #6c63ff;
+  --bg: #f4f4f4;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  padding: 20px;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  border-left: 6px solid var(--cor);
+}
+
+h2 {
+  color: var(--cor);
+}
+
+.exemplo {
+  margin: 10px 0;
+  padding: 10px;
+  background: var(--bg);
+  display: inline-block;
+}
+
+code {
+  background: #eee;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+pre {
+  background: #1e1e1e;
+  color: #dcdcdc;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* ===== EXEMPLOS ===== */
+
+/* hover */
+.hover:hover {
+  background: var(--cor);
+  color: white;
+}
+
+/* active */
+.active:active {
+  background: crimson;
+  color: white;
+}
+
+/* focus */
+.focus:focus {
+  outline: 3px solid var(--cor);
+}
+
+/* target */
+#alvo:target {
+  background: yellow;
+}
+
+/* enabled / disabled */
+input:enabled {
+  border: 2px solid green;
+}
+button:disabled {
+  background: gray;
+}
+
+/* placeholder-shown */
+input:placeholder-shown {
+  background: #ffecec;
+}
+
+/* checked */
+input:checked + label {
+  color: green;
+  font-weight: bold;
+}
+
+/* valid / invalid */
+input:valid {
+  border: 2px solid green;
+}
+input:invalid {
+  border: 2px solid red;
+}
+
+/* in-range / out-of-range */
+input:in-range {
+  background: #e0ffe0;
+}
+input:out-of-range {
+  background: #ffe0e0;
+}
+
+/* required / optional */
+input:required {
+  border-left: 5px solid red;
+}
+input:optional {
+  border-left: 5px solid green;
+}
+
+/* nth-child */
+.lista li:nth-child(odd) {
+  background: #ddd;
+}
+
+/* first-of-type / last-of-type */
+.textos p:first-of-type {
+  font-weight: bold;
+}
+.textos p:last-of-type {
+  color: blue;
+}
+
+/* only-child */
+.unico p:only-child {
+  color: red;
+}
+
+/* empty */
+.vazio:empty {
+  height: 20px;
+  background: pink;
+}
+
+/* is */
+:is(h3, h4) {
+  color: crimson;
+}
+
+/* not */
+li:not(.especial) {
+  opacity: 0.6;
+}
+
+/* has */
+.card:has(img) {
+  border: 3px solid green;
+}
+
+.btn-quiz {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #6c63ff, #8f8cff);
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-quiz:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.3);
+}
+
+.btn-quiz:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}

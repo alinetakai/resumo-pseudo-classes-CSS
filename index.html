@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumão de Pseudo-classes CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>📘 Resumão – Pseudo-classes CSS</h1>
+
+    <section>
+    <h2>:hover</h2>
+    <p>Aplica estilo quando o mouse passa por cima do elemento.</p>
+
+        <div class="exemplo hover">Passe o mouse aqui</div>
+
+        <h3>Sintaxe</h3>
+        <code>
+            .elemento:hover {
+                background: blue;
+            }
+        </code>
+        </section>
+
+    <section>
+        <h2>:active</h2>
+        <p>Funciona enquanto o elemento está sendo clicado.</p>
+
+        <div class="exemplo active">Clique e segure</div>
+
+        <h3>Sintaxe</h3>
+        <code>
+            .elemento:active {
+                background: red;
+            }
+        </code>
+    </section>
+
+    <section>
+        <h2>:focus</h2>
+        <p>Aplica estilo quando o elemento recebe foco (clique ou tab).</p>
+
+        <input class="focus" placeholder="Clique aqui">
+
+        <h3>Sintaxe</h3>
+        <code>
+            input:focus {
+                outline: 2px solid blue;
+            }
+        </code>
+    </section>
+
+    <section>
+        <h2>:target</h2>
+        <p>É ativado quando o elemento é o alvo de um link.</p>
+
+        <a href="#alvo">Ir para o alvo</a>
+        <div id="alvo" class="exemplo">Sou o alvo</div>
+
+        <h3>Sintaxe</h3>
+        <code>
+            #id:target {
+                background: yellow;
+            }
+        </code>
+    </section>
+
+    <section>
+        <h2>:enabled e :disabled</h2>
+        <p>Identifica campos habilitados ou desabilitados.</p>
+
+        <input placeholder="Ativo">
+        <button disabled>Desativado</button>
+
+        <h3>Sintaxe</h3>
+        <code>
+            input:enabled { border: green; }
+            button:disabled { background: gray; }
+        </code>
+    </section>
+
+    <section>
+        <h2>:placeholder-shown</h2>
+        <p>Ativo quando o placeholder está visível.</p>
+
+        <input placeholder="Digite algo">
+
+        <h3>Sintaxe</h3>
+        <code>
+            input:placeholder-shown {
+                background: lightpink;
+            }
+        </code>
+    </section>
+
+    <section>
+        <h2>:checked</h2>
+        <p>Usado em checkbox e radio quando estão marcados.</p>
+
+        <input type="checkbox" id="ck">
+        <label for="ck">Selecionado</label>
+
+        <h3>Sintaxe</h3>
+        <code>
+            input:checked + label {
+                color: green;
+            }
+        </code>
+    </section>
+
+    <section>
+        <h2>:valid e :invalid</h2>
+        <p>Valida campos de formulário automaticamente.</p>
+
+        <input type="email" placeholder="Digite um email">
+
+        <h3>Sintaxe</h3>
+        <code>
+            input:valid { border: green; }
+            input:invalid { border: red; }
+        </code>
+    </section>
+
+    <section>
+        <h2>:in-range e :out-of-range</h2>
+        <p>Funciona com campos que têm limite de valor.</p>
+
+        <input type="number" min="1" max="5">
+
+        <h3>Sintaxe</h3>
+        <code>
+            input:in-range { background: green; }
+            input:out-of-range { background: red; }
+        </code>
+    </section>
+
+    <section>
+        <h2>:required e :optional</h2>
+        <p>Diferencia campos obrigatórios dos opcionais.</p>
+
+        <input required placeholder="Obrigatório">
+        <input placeholder="Opcional">
+
+        <h3>Sintaxe</h3>
+        <code>
+            input:required { border-left: red; }
+            input:optional { border-left: green; }
+        </code>
+    </section>
+
+    <section>
+        <h2>:nth-child</h2>
+        <p>Seleciona elementos pela posição.</p>
+
+        <ul class="lista">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        </ul>
+
+        <h3>Sintaxe</h3>
+        <code>
+            li:nth-child(odd) {
+                background: gray;
+            }
+        </code>
+    </section>
+
+    <section>
+        <h2>:first-of-type e :last-of-type</h2>
+        <p>✅ :first-of-type</p>
+        <p>📌 O que faz?</p>
+        <p>Seleciona o primeiro elemento de um determinado tipo dentro do elemento pai.</p>
+        <p>➡️ Ele ignora outros tipos de elementos e considera apenas o tipo especificado (p, div, span, etc.).</p>
+        <br>
+        <p>✅ :last-of-type</p>
+        <p>📌 O que faz?</p>
+        <p>Seleciona o último elemento de um determinado tipo dentro do elemento pai.</p>
+        <p>➡️ Assim como o first-of-type, ele considera apenas o tipo do elemento, não a posição geral.</p>
+        <br>
+
+        <div class="textos">
+            <p>Primeiro</p>
+            <p>Último</p>
+        </div>
+
+        <h3>Sintaxe</h3>
+        <code>
+            p:first-of-type { font-weight: bold; }
+            p:last-of-type { color: blue; }
+        </code>
+    </section>
+
+    <section>
+        <h2>:only-child e :empty</h2>
+        <p>✅ :only-child</p>
+        <p>📌 O que faz?</p>
+        <p>Seleciona um elemento que é o único filho dentro do seu elemento pai.</p>
+        <p>➡️ Só funciona se existir exatamente um filho.</p>
+        <br>
+
+        <div class="unico">
+            <p>Sou único</p>
+        </div>
+
+        <div class="vazio"></div>
+
+        <h3>Sintaxe</h3>
+        <code>
+            p:only-child { color: red; }
+            div:empty { background: pink; }
+        </code>
+    </section>
+
+    <section>
+        <h2>:is, :not e :has</h2>
+        <p>✅ :is()</p>
+        <p>📌 O que faz?</p>
+        <p>Agrupa vários seletores em uma única regra, deixando o CSS mais curto e organizado.</p>
+        <p>➡️ Ele seleciona elementos que correspondem a qualquer um dos seletores informados.</p>
+        <br>
+        <p>✅ :not()</p>
+        <p>📌 O que faz?</p>
+        <p>Seleciona todos os elementos, exceto os que você especificar.</p>
+        <p>➡️ É uma forma de exclusão.</p>
+        <br>
+        <p>✅ :has() (pseudo-classe poderosa)</p>
+        <p>📌 O que faz?</p>
+        <p>Seleciona um elemento com base no que existe dentro dele.</p>
+        <p>➡️ Funciona como um “if” do CSS.</p>
+        <br>
+
+        <h3>Título</h3>
+        <h4>Outro título</h4>
+
+        <ul>
+            <li>Normal</li>
+            <li class="especial">Especial</li>
+            <li>Normal</li>
+        </ul>
+
+        <div class="card">
+            <img src="https://i.postimg.cc/6pvDgBPj/gato-arrepiado.png">
+            <p>Card com imagem</p>
+        </div>
+
+        <h3>Sintaxe</h3>
+        <code>
+            :is(h3, h4) { color: red; }
+            li:not(.especial) { opacity: 0.6; }
+            .card:has(img) { border: green; }
+        </code>
+    </section>
+
+    <a href="quiz.html" class="btn-quiz">
+        📝 Ir para o Questionário
+    </a>
+
+</body>
+</html>

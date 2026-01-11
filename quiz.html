@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Questionário – Pseudo-classes CSS</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+h1 {
+  color: #6c63ff;
+}
+
+.quiz {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.pergunta {
+  margin-bottom: 15px;
+}
+
+.pergunta p {
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+button {
+  padding: 10px 15px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.correto {
+  color: green;
+  font-weight: bold;
+}
+
+.errado {
+  color: red;
+  font-weight: bold;
+}
+
+.resultado {
+  font-size: 18px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+  <h1>📝 Questionário – Pseudo-classes CSS</h1>
+  <p>Responda e clique em <strong>Corrigir</strong> para ver seu resultado.</p>
+
+  <form id="quiz">
+
+    <div class="quiz pergunta">
+      <p>1️⃣ Qual pseudo-classe aplica estilo quando o mouse passa sobre o elemento?</p>
+      <label><input type="radio" name="q1" value="a"> :active</label>
+      <label><input type="radio" name="q1" value="b"> :hover</label>
+      <label><input type="radio" name="q1" value="c"> :focus</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>2️⃣ Qual pseudo-classe é ativada quando um elemento recebe foco?</p>
+      <label><input type="radio" name="q2" value="a"> :target</label>
+      <label><input type="radio" name="q2" value="b"> :focus</label>
+      <label><input type="radio" name="q2" value="c"> :checked</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>3️⃣ Qual pseudo-classe estiliza um checkbox marcado?</p>
+      <label><input type="radio" name="q3" value="a"> :enabled</label>
+      <label><input type="radio" name="q3" value="b"> :checked</label>
+      <label><input type="radio" name="q3" value="c"> :selected</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>4️⃣ Qual pseudo-classe seleciona um elemento que é alvo de um link?</p>
+      <label><input type="radio" name="q4" value="a"> :link</label>
+      <label><input type="radio" name="q4" value="b"> :visited</label>
+      <label><input type="radio" name="q4" value="c"> :target</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>5️⃣ Qual pseudo-classe identifica campos com valor inválido?</p>
+      <label><input type="radio" name="q5" value="a"> :invalid</label>
+      <label><input type="radio" name="q5" value="b"> :out-of-range</label>
+      <label><input type="radio" name="q5" value="c"> :optional</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>6️⃣ Qual pseudo-classe seleciona o primeiro elemento de um tipo específico?</p>
+      <label><input type="radio" name="q6" value="a"> :first-child</label>
+      <label><input type="radio" name="q6" value="b"> :first-of-type</label>
+      <label><input type="radio" name="q6" value="c"> :only-child</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>7️⃣ Qual pseudo-classe seleciona um elemento que é o único filho?</p>
+      <label><input type="radio" name="q7" value="a"> :empty</label>
+      <label><input type="radio" name="q7" value="b"> :only-child</label>
+      <label><input type="radio" name="q7" value="c"> :last-of-type</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>8️⃣ Qual pseudo-classe seleciona elementos totalmente vazios?</p>
+      <label><input type="radio" name="q8" value="a"> :blank</label>
+      <label><input type="radio" name="q8" value="b"> :empty</label>
+      <label><input type="radio" name="q8" value="c"> :optional</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>9️⃣ Qual pseudo-classe permite agrupar seletores?</p>
+      <label><input type="radio" name="q9" value="a"> :where()</label>
+      <label><input type="radio" name="q9" value="b"> :is()</label>
+      <label><input type="radio" name="q9" value="c"> :not()</label>
+    </div>
+
+    <div class="quiz pergunta">
+      <p>🔟 Qual pseudo-classe seleciona um elemento com base no que ele contém?</p>
+      <label><input type="radio" name="q10" value="a"> :has()</label>
+      <label><input type="radio" name="q10" value="b"> :contains()</label>
+      <label><input type="radio" name="q10" value="c"> :child()</label>
+    </div>
+
+    <button type="button" onclick="corrigir()">Corrigir</button>
+
+    <div class="resultado" id="resultado"></div>
+
+  </form>
+
+  <script>
+    function corrigir() {
+      const respostas = {
+        q1: "b",
+        q2: "b",
+        q3: "b",
+        q4: "c",
+        q5: "a",
+        q6: "b",
+        q7: "b",
+        q8: "b",
+        q9: "b",
+        q10: "a"
+      };
+
+    let pontos = 0;
+    let total = Object.keys(respostas).length;
+
+    for (let q in respostas) {
+      let selecionada = document.querySelector(`input[name="${q}"]:checked`);
+      if (selecionada && selecionada.value === respostas[q]) {
+        pontos++;
+      }
+    }
+
+    let resultado = document.getElementById("resultado");
+
+    resultado.innerHTML = `
+      <p>✅ Você acertou <strong>${pontos}</strong> de <strong>${total}</strong> questões.</p>
+      <p>${pontos >= 7 ? "🎉 Ótimo desempenho!" : "📚 Continue praticando!"}</p>
+    `;
+  }
+  </script>
+
+</body>
+</html>
